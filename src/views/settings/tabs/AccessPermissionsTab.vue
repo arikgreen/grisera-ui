@@ -120,7 +120,7 @@
               md="4"
             >
               <v-btn
-                :disabled="!selectedUser || !selectedRole"
+                :disabled="!hasDataset || !selectedUser || !selectedRole"
                 block
                 color="primary"
                 large
@@ -321,13 +321,16 @@ export default {
       getDataset: 'getDataset',
       getUser: 'getUser',
     }),
+    hasDataset() {
+      return Boolean(this.getDataset && this.getDataset.id);
+    },
   },
   created() {
     this.fetchData();
   },
   methods: {
     checkPermissions() {
-      if (this.selectedUser && this.selectedRole) {
+      if (this.hasDataset && this.selectedUser && this.selectedRole) {
         const userPermission = this.permissions.filter(per => per.username === this.selectedUser.username)[0];
         if (userPermission) {
           if (userPermission.role !== this.selectedRole) {
@@ -342,9 +345,12 @@ export default {
       }
     },
     addPermission() {
+      if (!this.hasDataset) {
+        return;
+      }
       PermissionsService.add({
           userId: this.selectedUser.id,
-          datasetId: this.$store.getters.getDataset.id,
+          datasetId: this.getDataset.id,
           role: this.selectedRole,
         })
         .then(() => {
@@ -377,6 +383,10 @@ export default {
         });
     },
     getPermissions() {
+      if (!this.hasDataset) {
+        this.permissions = [];
+        return;
+      }
       PermissionsService.getPermissionsByDatasetId(this.getDataset.id)
         .then(({ data }) => {
           this.permissions = [];
