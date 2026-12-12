@@ -1,0 +1,5 @@
+ID,Opis,Testy
+D-1,"Pusta fraza: interfejs wysyła text=null, a model SearchIn wymaga napisu, więc API odpowiada 422",UI-10
+D-2,"Ikona przy wyniku prowadzi do /datasets/:id/:collection, a router nie ma takiej trasy (pusta strona)",UI-11
+D-3,Backend Neo4j zwraca we fragmencie nazwę encji zamiast dopasowanego tekstu,UI-09
+D-4,"MongoDB nie przeszukuje additional_properties nagrań i scenariuszy, a Neo4j tak – wyniki są różne",API-08

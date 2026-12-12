@@ -1,0 +1,6 @@
+Fraza,API MongoDB,API Neo4j,Zgodność
+F0 „brak-takiej-frazy”,0,0,tak
+F1 „(Block 15)”,1,1,tak
+F2 „Participant_”,100,100,tak
+F3 „session block”,1 000,1 000,tak
+F4 „Clip_01_Joy”,167,1 968,nie (D-4)

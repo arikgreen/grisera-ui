@@ -1,0 +1,1980 @@
+{
+  "config": {
+    "configFile": "/app/playwright.release-3.1.config.ts",
+    "rootDir": "/app/e2e-tests/release-3.1",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/app/e2e-tests/release-3.1/support/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./release-3.1-report/functional-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/app/e2e-tests/release-3.1",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "neo4j-support.spec.ts",
+      "file": "neo4j-support.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Obsługa bazy Neo4j – interfejs",
+          "file": "neo4j-support.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "NEO-01 Domyślnie aktywna jest baza MongoDB",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 1839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:29.233Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-657914f439f22ef28099",
+              "file": "neo4j-support.spec.ts",
+              "line": 12,
+              "column": 9
+            },
+            {
+              "title": "NEO-02 Po przełączeniu na Neo4j dane pochodzą z backendu Neo4j",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 2601,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:31.174Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-7345a972706fa5c32665",
+              "file": "neo4j-support.spec.ts",
+              "line": 19,
+              "column": 9
+            },
+            {
+              "title": "NEO-03 Wybór bazy jest zachowywany po odświeżeniu strony",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3298,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:33.782Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-d643c6c6731e13c921cf",
+              "file": "neo4j-support.spec.ts",
+              "line": 30,
+              "column": 9
+            },
+            {
+              "title": "NEO-04 Przełączenie bazy czyści wybrany zbiór danych",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 2589,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:37.087Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-608d62454cdc77d9c37a",
+              "file": "neo4j-support.spec.ts",
+              "line": 39,
+              "column": 9
+            },
+            {
+              "title": "NEO-05 Powrót na MongoDB przywraca zbiory z MongoDB",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3502,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:39.683Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-e45bccb10512bdb91b63",
+              "file": "neo4j-support.spec.ts",
+              "line": 48,
+              "column": 9
+            },
+            {
+              "title": "NEO-06 Zbiór utworzony w interfejsie trafia tylko do Neo4j i jest dostępny w wyszukiwarce",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 10631,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:43.192Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-7e0be3751addfb67a040",
+              "file": "neo4j-support.spec.ts",
+              "line": 59,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "Obsługa bazy Neo4j – API",
+          "file": "neo4j-support.spec.ts",
+          "line": 85,
+          "column": 6,
+          "specs": [
+            {
+              "title": "NEO-07 Backend zgłasza gotowość i rodzaj bazy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 85,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:53.831Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-e9105e615c25cca67dde",
+              "file": "neo4j-support.spec.ts",
+              "line": 92,
+              "column": 9
+            },
+            {
+              "title": "NEO-08 Pełny cykl życia encji: experiments",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 643,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:53.922Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-aff36c64c36eef31e18d",
+              "file": "neo4j-support.spec.ts",
+              "line": 106,
+              "column": 13
+            },
+            {
+              "title": "NEO-08 Pełny cykl życia encji: participants",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 656,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:54.570Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-023abc9d34afe0ad690e",
+              "file": "neo4j-support.spec.ts",
+              "line": 106,
+              "column": 13
+            },
+            {
+              "title": "NEO-08 Pełny cykl życia encji: activities",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 711,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:55.229Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-40d91999b724cc9d4b17",
+              "file": "neo4j-support.spec.ts",
+              "line": 106,
+              "column": 13
+            },
+            {
+              "title": "NEO-08 Pełny cykl życia encji: channels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 408,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:55.943Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-1c410d45c3feb2f1c163",
+              "file": "neo4j-support.spec.ts",
+              "line": 106,
+              "column": 13
+            },
+            {
+              "title": "NEO-09 Encje są izolowane między zbiorami i użytkownikami",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:56.354Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-6b75b3c6e5bb4f8bd5c2",
+              "file": "neo4j-support.spec.ts",
+              "line": 125,
+              "column": 9
+            },
+            {
+              "title": "NEO-10 Usunięcie zbioru usuwa jego encje z wyników wyszukiwania",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 1959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:56.594Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b698ca9db9df01280173-2696041d1ffdc95dc5fa",
+              "file": "neo4j-support.spec.ts",
+              "line": 135,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "search-api.spec.ts",
+      "file": "search-api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Wyszukiwanie w wielu zbiorach – API [MongoDB]",
+          "file": "search-api.spec.ts",
+          "line": 13,
+          "column": 10,
+          "specs": [
+            {
+              "title": "API-01 Odpowiedź łączy wyniki wielu zbiorów i podaje nazwę zbioru",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 123,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:58.564Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-122668520871dcba4a55",
+              "file": "search-api.spec.ts",
+              "line": 24,
+              "column": 13
+            },
+            {
+              "title": "API-02 Zbiory bez uprawnień są pomijane",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:58.689Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-dea47313f2817d56a8b3",
+              "file": "search-api.spec.ts",
+              "line": 34,
+              "column": 13
+            },
+            {
+              "title": "API-03 Żądanie bez tokenu lub z błędnym tokenem jest odrzucane",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 72,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:58.955Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-e432be900b2e091bce65",
+              "file": "search-api.spec.ts",
+              "line": 47,
+              "column": 13
+            },
+            {
+              "title": "API-04 Niepoprawne parametry stronicowania dają kod 422",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:59.029Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-23477a4d5bb3e88aba02",
+              "file": "search-api.spec.ts",
+              "line": 54,
+              "column": 13
+            },
+            {
+              "title": "API-05 Znaki specjalne wyrażeń regularnych są traktowane dosłownie",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 203,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:59.158Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-30d81efd42d2dc33eb72",
+              "file": "search-api.spec.ts",
+              "line": 61,
+              "column": 13
+            },
+            {
+              "title": "API-06 Strona poza zakresem jest pusta, ale zachowuje łączną liczbę trafień",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 122,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:59.364Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-d6437ffb8bbb0b523f40",
+              "file": "search-api.spec.ts",
+              "line": 68,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "Wyszukiwanie w wielu zbiorach – API [Neo4j]",
+          "file": "search-api.spec.ts",
+          "line": 13,
+          "column": 10,
+          "specs": [
+            {
+              "title": "API-01 Odpowiedź łączy wyniki wielu zbiorów i podaje nazwę zbioru",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 915,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:22:59.489Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-254417ec02c013642a33",
+              "file": "search-api.spec.ts",
+              "line": 24,
+              "column": 13
+            },
+            {
+              "title": "API-02 Zbiory bez uprawnień są pomijane",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 493,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:00.407Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-64ded71181c02996fec0",
+              "file": "search-api.spec.ts",
+              "line": 34,
+              "column": 13
+            },
+            {
+              "title": "API-03 Żądanie bez tokenu lub z błędnym tokenem jest odrzucane",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 173,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:00.904Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-c2c0eb517181321f96e7",
+              "file": "search-api.spec.ts",
+              "line": 47,
+              "column": 13
+            },
+            {
+              "title": "API-04 Niepoprawne parametry stronicowania dają kod 422",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 200,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:01.084Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-1b882ff33e0deffdd0d9",
+              "file": "search-api.spec.ts",
+              "line": 54,
+              "column": 13
+            },
+            {
+              "title": "API-05 Znaki specjalne wyrażeń regularnych są traktowane dosłownie",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 369,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:01.289Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-53d65404b34197481503",
+              "file": "search-api.spec.ts",
+              "line": 61,
+              "column": 13
+            },
+            {
+              "title": "API-06 Strona poza zakresem jest pusta, ale zachowuje łączną liczbę trafień",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 202,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:01.664Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-9442d56071fbb34826b8",
+              "file": "search-api.spec.ts",
+              "line": 68,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "Zgodność wyszukiwania między bazami",
+          "file": "search-api.spec.ts",
+          "line": 76,
+          "column": 6,
+          "specs": [
+            {
+              "title": "API-07 Obie bazy zwracają te same encje dla tych samych danych",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:01.871Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-d65abcf99628b70fafcf",
+              "file": "search-api.spec.ts",
+              "line": 77,
+              "column": 9
+            },
+            {
+              "title": "API-08 Scenariusz i nagranie są wyszukiwane po właściwościach dodatkowych w obu bazach",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "defect",
+                      "description": "D-4: MongoDB nie przeszukuje additional_properties nagrań i scenariuszy, a Neo4j tak – wyniki są różne"
+                    },
+                    {
+                      "type": "fail",
+                      "description": "D-4: MongoDB nie przeszukuje additional_properties nagrań i scenariuszy, a Neo4j tak – wyniki są różne"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 1961,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"mongo\": Array [\u001b[39m\n\u001b[32m-     \"recordings\",\u001b[39m\n\u001b[32m-     \"scenarios\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[31m+   \"mongo\": Array [],\u001b[39m\n\u001b[2m    \"neo4j\": Array [\u001b[22m\n\u001b[2m      \"recordings\",\u001b[22m\n\u001b[2m      \"scenarios\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m  }\u001b[22m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"mongo\": Array [\u001b[39m\n\u001b[32m-     \"recordings\",\u001b[39m\n\u001b[32m-     \"scenarios\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[31m+   \"mongo\": Array [],\u001b[39m\n\u001b[2m    \"neo4j\": Array [\u001b[22m\n\u001b[2m      \"recordings\",\u001b[22m\n\u001b[2m      \"scenarios\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m  }\u001b[22m\n    at /app/e2e-tests/release-3.1/search-api.spec.ts:102:23",
+                        "matcherResult": {
+                          "actual": {
+                            "mongo": [],
+                            "neo4j": [
+                              "recordings",
+                              "scenarios"
+                            ]
+                          },
+                          "expected": {
+                            "mongo": [
+                              "recordings",
+                              "scenarios"
+                            ],
+                            "neo4j": [
+                              "recordings",
+                              "scenarios"
+                            ]
+                          },
+                          "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"mongo\": Array [\u001b[39m\n\u001b[32m-     \"recordings\",\u001b[39m\n\u001b[32m-     \"scenarios\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[31m+   \"mongo\": Array [],\u001b[39m\n\u001b[2m    \"neo4j\": Array [\u001b[22m\n\u001b[2m      \"recordings\",\u001b[22m\n\u001b[2m      \"scenarios\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m  }\u001b[22m",
+                          "name": "toEqual",
+                          "pass": false
+                        },
+                        "location": {
+                          "file": "/app/e2e-tests/release-3.1/search-api.spec.ts",
+                          "column": 23,
+                          "line": 102
+                        },
+                        "snippet": "  100 |             found[backend.id] = body.results.map(result => result.collection).sort();\n  101 |         }\n> 102 |         expect(found).toEqual({ mongo: ['recordings', 'scenarios'], neo4j: ['recordings', 'scenarios'] });\n      |                       ^\n  103 |     });\n  104 | });\n  105 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/e2e-tests/release-3.1/search-api.spec.ts",
+                            "column": 23,
+                            "line": 102
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 4\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"mongo\": Array [\u001b[39m\n\u001b[32m-     \"recordings\",\u001b[39m\n\u001b[32m-     \"scenarios\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[31m+   \"mongo\": Array [],\u001b[39m\n\u001b[2m    \"neo4j\": Array [\u001b[22m\n\u001b[2m      \"recordings\",\u001b[22m\n\u001b[2m      \"scenarios\",\u001b[22m\n\u001b[2m    ],\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  100 |             found[backend.id] = body.results.map(result => result.collection).sort();\n  101 |         }\n> 102 |         expect(found).toEqual({ mongo: ['recordings', 'scenarios'], neo4j: ['recordings', 'scenarios'] });\n      |                       ^\n  103 |     });\n  104 | });\n  105 |\n    at /app/e2e-tests/release-3.1/search-api.spec.ts:102:23"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:02.147Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/app/e2e-tests/release-3.1/search-api.spec.ts",
+                        "column": 23,
+                        "line": 102
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8289f96b7049b22333c1-82818557280f22922f34",
+              "file": "search-api.spec.ts",
+              "line": 88,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "search-ui.spec.ts",
+      "file": "search-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Wyszukiwanie w wielu zbiorach – interfejs [MongoDB]",
+          "file": "search-ui.spec.ts",
+          "line": 9,
+          "column": 10,
+          "specs": [
+            {
+              "title": "UI-01 Wyszukiwanie w dwóch wybranych zbiorach zwraca wyniki z obu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4027,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:04.116Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-1cc2b933a05bd4adc6ba",
+              "file": "search-ui.spec.ts",
+              "line": 25,
+              "column": 13
+            },
+            {
+              "title": "UI-02 Bez wyboru zbioru przeszukiwane są wszystkie dostępne zbiory",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3145,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:08.151Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-e5ad634ba42faaa2d55b",
+              "file": "search-ui.spec.ts",
+              "line": 34,
+              "column": 13
+            },
+            {
+              "title": "UI-03 Wybór jednego zbioru ogranicza wyniki do tego zbioru",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:11.304Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-b4681545f32816044feb",
+              "file": "search-ui.spec.ts",
+              "line": 39,
+              "column": 13
+            },
+            {
+              "title": "UI-04 Filtr kolekcji ogranicza wyniki do wybranych kolekcji",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3477,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:14.793Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-4348232845950895345a",
+              "file": "search-ui.spec.ts",
+              "line": 47,
+              "column": 13
+            },
+            {
+              "title": "UI-05 Wyszukiwanie klawiszem Enter nie rozróżnia wielkości liter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 2914,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:18.277Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-9e45fa8c35c0eb88760d",
+              "file": "search-ui.spec.ts",
+              "line": 55,
+              "column": 13
+            },
+            {
+              "title": "UI-06 Brak trafień wyświetla komunikat o pustym wyniku",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3010,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:21.196Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-47bf58efcb6cb49a2f94",
+              "file": "search-ui.spec.ts",
+              "line": 64,
+              "column": 13
+            },
+            {
+              "title": "UI-07 Stronicowanie zwraca rozłączne i kompletne strony wyników",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3447,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:24.212Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-68ba7a2216823b54cdbd",
+              "file": "search-ui.spec.ts",
+              "line": 70,
+              "column": 13
+            },
+            {
+              "title": "UI-08 Przycisk Reset Filters czyści filtry, frazę i wyniki",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3901,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:27.668Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-8cf0068b75c8b8894c7e",
+              "file": "search-ui.spec.ts",
+              "line": 85,
+              "column": 13
+            },
+            {
+              "title": "UI-09 Fragment wyniku zawiera wyszukiwaną frazę",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3837,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:31.577Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-a7efa156f77735fa6446",
+              "file": "search-ui.spec.ts",
+              "line": 97,
+              "column": 13
+            },
+            {
+              "title": "UI-10 Wyszukiwanie z pustą frazą zwraca zawartość wybranego zbioru",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "defect",
+                      "description": "D-1: Pusta fraza: interfejs wysyła text=null, a model SearchIn wymaga napisu, więc API odpowiada 422"
+                    },
+                    {
+                      "type": "fail",
+                      "description": "D-1: Pusta fraza: interfejs wysyła text=null, a model SearchIn wymaga napisu, więc API odpowiada 422"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 3411,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:114:47",
+                        "matcherResult": {
+                          "actual": 422,
+                          "expected": 200,
+                          "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m",
+                          "name": "toBe",
+                          "pass": false
+                        },
+                        "location": {
+                          "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                          "column": 47,
+                          "line": 114
+                        },
+                        "snippet": "  112 |             const response = searchPage.waitForSearch();\n  113 |             await searchPage.searchButton.click();\n> 114 |             expect((await response).status()).toBe(200);\n      |                                               ^\n  115 |             await searchPage.expectTotal(EXPECTED.beta.activities);\n  116 |         });\n  117 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                            "column": 47,
+                            "line": 114
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m\n\n  112 |             const response = searchPage.waitForSearch();\n  113 |             await searchPage.searchButton.click();\n> 114 |             expect((await response).status()).toBe(200);\n      |                                               ^\n  115 |             await searchPage.expectTotal(EXPECTED.beta.activities);\n  116 |         });\n  117 |\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:114:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:35.419Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                        "column": 47,
+                        "line": 114
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-991cdd0ae822ed62b315",
+              "file": "search-ui.spec.ts",
+              "line": 108,
+              "column": 13
+            },
+            {
+              "title": "UI-11 Ikona przy wyniku otwiera istniejący widok kolekcji",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "defect",
+                      "description": "D-2: Ikona przy wyniku prowadzi do /datasets/:id/:collection, a router nie ma takiej trasy (pusta strona)"
+                    },
+                    {
+                      "type": "fail",
+                      "description": "D-2: Ikona przy wyniku prowadzi do /datasets/:id/:collection, a router nie ma takiej trasy (pusta strona)"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 18633,
+                      "error": {
+                        "message": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n",
+                        "stack": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:125:70",
+                        "matcherResult": {
+                          "message": "\u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n",
+                          "pass": false,
+                          "actual": "hidden",
+                          "name": "toBeVisible",
+                          "expected": "visible",
+                          "log": [
+                            "  - expect.toBeVisible with timeout 15000ms",
+                            "  - waiting for locator('.v-main .container').first()"
+                          ],
+                          "timeout": 15000
+                        },
+                        "location": {
+                          "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                          "column": 70,
+                          "line": 125
+                        },
+                        "snippet": "  123 |             await searchPage.rows.first().locator('.mdi-open-in-new').click();\n  124 |             await expect(page).not.toHaveURL(/\\/search$/);\n> 125 |             await expect(page.locator('.v-main .container').first()).toBeVisible();\n      |                                                                      ^\n  126 |         });\n  127 |     });\n  128 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                            "column": 70,
+                            "line": 125
+                          },
+                          "message": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n\n\n  123 |             await searchPage.rows.first().locator('.mdi-open-in-new').click();\n  124 |             await expect(page).not.toHaveURL(/\\/search$/);\n> 125 |             await expect(page.locator('.v-main .container').first()).toBeVisible();\n      |                                                                      ^\n  126 |         });\n  127 |     });\n  128 | }\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:125:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:38.838Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                        "column": 70,
+                        "line": 125
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-c26326df02ec806997c1",
+              "file": "search-ui.spec.ts",
+              "line": 118,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "Wyszukiwanie w wielu zbiorach – interfejs [Neo4j]",
+          "file": "search-ui.spec.ts",
+          "line": 9,
+          "column": 10,
+          "specs": [
+            {
+              "title": "UI-01 Wyszukiwanie w dwóch wybranych zbiorach zwraca wyniki z obu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:23:57.483Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-1466626ded9d672a0b0d",
+              "file": "search-ui.spec.ts",
+              "line": 25,
+              "column": 13
+            },
+            {
+              "title": "UI-02 Bez wyboru zbioru przeszukiwane są wszystkie dostępne zbiory",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3744,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:02.332Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-0d3a6e7a7763f1138cb9",
+              "file": "search-ui.spec.ts",
+              "line": 34,
+              "column": 13
+            },
+            {
+              "title": "UI-03 Wybór jednego zbioru ogranicza wyniki do tego zbioru",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4238,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:06.083Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-b8b769410a928c85204f",
+              "file": "search-ui.spec.ts",
+              "line": 39,
+              "column": 13
+            },
+            {
+              "title": "UI-04 Filtr kolekcji ogranicza wyniki do wybranych kolekcji",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4260,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:10.328Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-e6bcc1e1a5ee22c347f3",
+              "file": "search-ui.spec.ts",
+              "line": 47,
+              "column": 13
+            },
+            {
+              "title": "UI-05 Wyszukiwanie klawiszem Enter nie rozróżnia wielkości liter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 3958,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:14.597Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-d03d278e75cae3c405d4",
+              "file": "search-ui.spec.ts",
+              "line": 55,
+              "column": 13
+            },
+            {
+              "title": "UI-06 Brak trafień wyświetla komunikat o pustym wyniku",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4105,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:18.566Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-990cfafbd48d405f9b5d",
+              "file": "search-ui.spec.ts",
+              "line": 64,
+              "column": 13
+            },
+            {
+              "title": "UI-07 Stronicowanie zwraca rozłączne i kompletne strony wyników",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4542,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:22.679Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-6b4b42fd8d7bc33cbf80",
+              "file": "search-ui.spec.ts",
+              "line": 70,
+              "column": 13
+            },
+            {
+              "title": "UI-08 Przycisk Reset Filters czyści filtry, frazę i wyniki",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 4857,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:27.229Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-4f8aef2b965144b364e9",
+              "file": "search-ui.spec.ts",
+              "line": 85,
+              "column": 13
+            },
+            {
+              "title": "UI-09 Fragment wyniku zawiera wyszukiwaną frazę",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "defect",
+                      "description": "D-3: Backend Neo4j zwraca we fragmencie nazwę encji zamiast dopasowanego tekstu"
+                    },
+                    {
+                      "type": "fail",
+                      "description": "D-3: Backend Neo4j zwraca we fragmencie nazwę encji zamiast dopasowanego tekstu"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 4908,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"zqxmxkon2kr\"\u001b[39m\nReceived string:    \u001b[31m\"[Activity] individual\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"zqxmxkon2kr\"\u001b[39m\nReceived string:    \u001b[31m\"[Activity] individual\"\u001b[39m\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:104:33",
+                        "matcherResult": {
+                          "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"zqxmxkon2kr\"\u001b[39m\nReceived string:    \u001b[31m\"[Activity] individual\"\u001b[39m",
+                          "pass": false
+                        },
+                        "location": {
+                          "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                          "column": 33,
+                          "line": 104
+                        },
+                        "snippet": "  102 |             await expect(searchPage.rows).toHaveCount(EXPECTED.beta.activities);\n  103 |             for (const snippet of await searchPage.column(3)) {\n> 104 |                 expect(snippet).toContain(seed.marker);\n      |                                 ^\n  105 |             }\n  106 |         });\n  107 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                            "column": 33,
+                            "line": 104
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"zqxmxkon2kr\"\u001b[39m\nReceived string:    \u001b[31m\"[Activity] individual\"\u001b[39m\n\n  102 |             await expect(searchPage.rows).toHaveCount(EXPECTED.beta.activities);\n  103 |             for (const snippet of await searchPage.column(3)) {\n> 104 |                 expect(snippet).toContain(seed.marker);\n      |                                 ^\n  105 |             }\n  106 |         });\n  107 |\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:104:33"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:32.093Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                        "column": 33,
+                        "line": 104
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-2680856d2012cd59035f",
+              "file": "search-ui.spec.ts",
+              "line": 97,
+              "column": 13
+            },
+            {
+              "title": "UI-10 Wyszukiwanie z pustą frazą zwraca zawartość wybranego zbioru",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "defect",
+                      "description": "D-1: Pusta fraza: interfejs wysyła text=null, a model SearchIn wymaga napisu, więc API odpowiada 422"
+                    },
+                    {
+                      "type": "fail",
+                      "description": "D-1: Pusta fraza: interfejs wysyła text=null, a model SearchIn wymaga napisu, więc API odpowiada 422"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 4588,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:114:47",
+                        "matcherResult": {
+                          "actual": 422,
+                          "expected": 200,
+                          "message": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m",
+                          "name": "toBe",
+                          "pass": false
+                        },
+                        "location": {
+                          "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                          "column": 47,
+                          "line": 114
+                        },
+                        "snippet": "  112 |             const response = searchPage.waitForSearch();\n  113 |             await searchPage.searchButton.click();\n> 114 |             expect((await response).status()).toBe(200);\n      |                                               ^\n  115 |             await searchPage.expectTotal(EXPECTED.beta.activities);\n  116 |         });\n  117 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                            "column": 47,
+                            "line": 114
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m422\u001b[39m\n\n  112 |             const response = searchPage.waitForSearch();\n  113 |             await searchPage.searchButton.click();\n> 114 |             expect((await response).status()).toBe(200);\n      |                                               ^\n  115 |             await searchPage.expectTotal(EXPECTED.beta.activities);\n  116 |         });\n  117 |\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:114:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:37.008Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                        "column": 47,
+                        "line": 114
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-5f87dccc4e73f5000941",
+              "file": "search-ui.spec.ts",
+              "line": 108,
+              "column": 13
+            },
+            {
+              "title": "UI-11 Ikona przy wyniku otwiera istniejący widok kolekcji",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "defect",
+                      "description": "D-2: Ikona przy wyniku prowadzi do /datasets/:id/:collection, a router nie ma takiej trasy (pusta strona)"
+                    },
+                    {
+                      "type": "fail",
+                      "description": "D-2: Ikona przy wyniku prowadzi do /datasets/:id/:collection, a router nie ma takiej trasy (pusta strona)"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "failed",
+                      "duration": 19793,
+                      "error": {
+                        "message": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n",
+                        "stack": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:125:70",
+                        "matcherResult": {
+                          "message": "\u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n",
+                          "pass": false,
+                          "actual": "hidden",
+                          "name": "toBeVisible",
+                          "expected": "visible",
+                          "log": [
+                            "  - expect.toBeVisible with timeout 15000ms",
+                            "  - waiting for locator('.v-main .container').first()"
+                          ],
+                          "timeout": 15000
+                        },
+                        "location": {
+                          "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                          "column": 70,
+                          "line": 125
+                        },
+                        "snippet": "  123 |             await searchPage.rows.first().locator('.mdi-open-in-new').click();\n  124 |             await expect(page).not.toHaveURL(/\\/search$/);\n> 125 |             await expect(page.locator('.v-main .container').first()).toBeVisible();\n      |                                                                      ^\n  126 |         });\n  127 |     });\n  128 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                            "column": 70,
+                            "line": 125
+                          },
+                          "message": "Error: \u001b[31mTimed out 15000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m\n\nLocator: locator('.v-main .container').first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n\u001b[2m  - expect.toBeVisible with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.v-main .container').first()\u001b[22m\n\n\n  123 |             await searchPage.rows.first().locator('.mdi-open-in-new').click();\n  124 |             await expect(page).not.toHaveURL(/\\/search$/);\n> 125 |             await expect(page.locator('.v-main .container').first()).toBeVisible();\n      |                                                                      ^\n  126 |         });\n  127 |     });\n  128 | }\n    at /app/e2e-tests/release-3.1/search-ui.spec.ts:125:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T17:24:41.603Z",
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/app/e2e-tests/release-3.1/search-ui.spec.ts",
+                        "column": 70,
+                        "line": 125
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee7fd6d2abab419ebd88-80781146fb941e46d8bd",
+              "file": "search-ui.spec.ts",
+              "line": 118,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T17:22:16.200Z",
+    "duration": 165345.214,
+    "expected": 49,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

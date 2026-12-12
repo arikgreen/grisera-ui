@@ -1,0 +1,5 @@
+Operator,Wiersze,Odwołania do magazynu (db hits)
+ProduceResults,1 800,0
+Projection,1 800,1 800
+Filter,1 800,9 000
+NodeIndexSeek,9 000,9 001

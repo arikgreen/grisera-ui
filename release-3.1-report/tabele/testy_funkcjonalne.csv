@@ -1,0 +1,33 @@
+ID,Sprawdzane zachowanie,MongoDB,Neo4j
+API-01,Odpowiedź łączy wyniki wielu zbiorów i podaje nazwę zbioru,zaliczony,zaliczony
+API-02,Zbiory bez uprawnień są pomijane,zaliczony,zaliczony
+API-03,Żądanie bez tokenu lub z błędnym tokenem jest odrzucane,zaliczony,zaliczony
+API-04,Niepoprawne parametry stronicowania dają kod 422,zaliczony,zaliczony
+API-05,Znaki specjalne wyrażeń regularnych są traktowane dosłownie,zaliczony,zaliczony
+API-06,"Strona poza zakresem jest pusta, ale zachowuje łączną liczbę trafień",zaliczony,zaliczony
+API-07,Obie bazy zwracają te same encje dla tych samych danych,zaliczony,zaliczony
+API-08,Scenariusz i nagranie są wyszukiwane po właściwościach dodatkowych w obu bazach,defekt D-4,defekt D-4
+NEO-01,Domyślnie aktywna jest baza MongoDB,–,zaliczony
+NEO-02,Po przełączeniu na Neo4j dane pochodzą z backendu Neo4j,–,zaliczony
+NEO-03,Wybór bazy jest zachowywany po odświeżeniu strony,–,zaliczony
+NEO-04,Przełączenie bazy czyści wybrany zbiór danych,–,zaliczony
+NEO-05,Powrót na MongoDB przywraca zbiory z MongoDB,–,zaliczony
+NEO-06,Zbiór utworzony w interfejsie trafia tylko do Neo4j i jest dostępny w wyszukiwarce,–,zaliczony
+NEO-07,Backend zgłasza gotowość i rodzaj bazy,–,zaliczony
+NEO-08,Pełny cykl życia encji: activities,–,zaliczony
+NEO-08,Pełny cykl życia encji: channels,–,zaliczony
+NEO-08,Pełny cykl życia encji: experiments,–,zaliczony
+NEO-08,Pełny cykl życia encji: participants,–,zaliczony
+NEO-09,Encje są izolowane między zbiorami i użytkownikami,–,zaliczony
+NEO-10,Usunięcie zbioru usuwa jego encje z wyników wyszukiwania,–,zaliczony
+UI-01,Wyszukiwanie w dwóch wybranych zbiorach zwraca wyniki z obu,zaliczony,zaliczony
+UI-02,Bez wyboru zbioru przeszukiwane są wszystkie dostępne zbiory,zaliczony,zaliczony
+UI-03,Wybór jednego zbioru ogranicza wyniki do tego zbioru,zaliczony,zaliczony
+UI-04,Filtr kolekcji ogranicza wyniki do wybranych kolekcji,zaliczony,zaliczony
+UI-05,Wyszukiwanie klawiszem Enter nie rozróżnia wielkości liter,zaliczony,zaliczony
+UI-06,Brak trafień wyświetla komunikat o pustym wyniku,zaliczony,zaliczony
+UI-07,Stronicowanie zwraca rozłączne i kompletne strony wyników,zaliczony,zaliczony
+UI-08,"Przycisk Reset Filters czyści filtry, frazę i wyniki",zaliczony,zaliczony
+UI-09,Fragment wyniku zawiera wyszukiwaną frazę,zaliczony,defekt D-3
+UI-10,Wyszukiwanie z pustą frazą zwraca zawartość wybranego zbioru,defekt D-1,defekt D-1
+UI-11,Ikona przy wyniku otwiera istniejący widok kolekcji,defekt D-2,defekt D-2
