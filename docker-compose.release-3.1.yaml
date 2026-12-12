@@ -1,0 +1,169 @@
+# Odizolowane środowisko testów wydania 3.1.
+#
+# Nie publikuje żadnych portów i ma własne wolumeny, więc może działać obok środowiska
+# deweloperskiego (../devops) i nie zmienia jego danych. Obrazy aplikacji pochodzą ze środowiska
+# deweloperskiego, a kod backendów jest montowany z sąsiednich repozytoriów tylko do odczytu.
+#
+# Uruchamianie: ./run-release-3.1-tests.sh
+name: grisera-release-31-tests
+
+# Sprawdzanie gotowości tylko podczas startu. Cykliczne próby (zwłaszcza cypher-shell, który za każdym
+# razem uruchamia JVM) obciążałyby procesor w trakcie pomiarów wydajności.
+x-startup-only: &startup-only
+  interval: 24h
+  start_period: 5m
+  start_interval: 3s
+
+services:
+  mongodb:
+    image: mongo:4.4.8-focal
+    command: ["--setParameter", "internalDocumentSourceGroupMaxMemoryBytes=536870912"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: auth
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      <<: *startup-only
+
+  neo4j:
+    image: neo4j:5.11.0
+    environment:
+      NEO4J_AUTH: neo4j/testpassword
+    volumes:
+      - neo4jdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p testpassword 'RETURN 1'"]
+      <<: *startup-only
+
+  postgres:
+    image: postgres:17.4
+    environment:
+      POSTGRES_DB: keycloak
+    env_file: ../devops/env/local/keycloak.env
+    entrypoint:
+      - sh
+      - -c
+      - POSTGRES_USER="$$KC_DB_USERNAME" POSTGRES_PASSWORD="$$KC_DB_PASSWORD" exec docker-entrypoint.sh postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$KC_DB_USERNAME\" -d keycloak"]
+      <<: *startup-only
+
+  keycloak:
+    image: grisera-ecosystem/keycloak:latest
+    env_file: ../devops/env/local/keycloak.env
+    volumes:
+      - ../grisera-auth/keycloak/realm-config:/opt/keycloak/data/import:ro
+      - ../grisera-auth/keycloak/themes:/opt/keycloak/themes:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  auth-ms:
+    image: grisera-ecosystem/auth-ms:latest
+    env_file: ../devops/env/local/auth-ms.env
+    depends_on:
+      mongodb: { condition: service_healthy }
+
+  # Oba backendy działają identycznie: jeden proces uvicorn, bez --reload.
+  api-ms: &api
+    image: grisera-ecosystem/api-ms:latest
+    entrypoint: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "80"]
+    env_file: ../devops/env/local/api-ms.env
+    environment: &api-env
+      PYTHONPATH: /app/grisera-api-dev-packages
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../grisera-core-mongo:/app:ro
+      - ../grisera-api:/app/grisera-api-dev-packages:ro
+    healthcheck: &api-health
+      test: ["CMD", "curl", "-fs", "http://localhost/openapi.json", "-o", "/dev/null"]
+      <<: *startup-only
+    depends_on:
+      mongodb: { condition: service_healthy }
+
+  api-ms-neo4j:
+    <<: *api
+    image: grisera-ecosystem/api-ms-neo4j:latest
+    env_file: ../devops/env/local/api-ms-neo4j.env
+    volumes:
+      - ../grisera-core-neo4j:/app:ro
+      - ../grisera-api:/app/grisera-api-dev-packages:ro
+    depends_on:
+      neo4j: { condition: service_healthy }
+
+  frontend-ms:
+    profiles: [functional]
+    image: grisera-ecosystem/frontend-ms:latest
+    env_file: ../devops/env/local/frontend-ms.env
+    volumes:
+      - .:/app:ro
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      <<: *startup-only
+
+  proxy:
+    profiles: [functional]
+    image: caddy:2-alpine
+    volumes:
+      - ../devops/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../devops/certs:/certs:ro
+    networks:
+      default:
+        aliases:
+          - app.grisera.local
+          - api.grisera.local
+          - api-neo4j.grisera.local
+          - auth.grisera.local
+          - kc.grisera.local
+    depends_on:
+      frontend-ms: { condition: service_healthy }
+      api-ms: { condition: service_healthy }
+      api-ms-neo4j: { condition: service_healthy }
+
+  functional-tests:
+    profiles: [functional]
+    build:
+      context: e2e-tests/release-3.1
+    user: "${TEST_UID:-1000}:${TEST_GID:-1000}"
+    ipc: host
+    env_file: ../devops/env/local/keycloak.env
+    environment:
+      HOME: /tmp
+    volumes:
+      - ./e2e-tests:/app/e2e-tests
+      - ./playwright.release-3.1.config.ts:/app/playwright.release-3.1.config.ts:ro
+      - ./release-3.1-report:/app/release-3.1-report
+    depends_on:
+      proxy: { condition: service_started }
+      keycloak: { condition: service_started }
+      auth-ms: { condition: service_started }
+
+  performance-tests:
+    profiles: [performance]
+    build:
+      context: performance-tests
+    user: "${TEST_UID:-1000}:${TEST_GID:-1000}"
+    env_file: ../devops/env/local/keycloak.env
+    environment:
+      HOME: /tmp
+      HOST_CPU: "${HOST_CPU:-}"
+      HOST_KERNEL: "${HOST_KERNEL:-}"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./performance-tests:/bench:ro
+      - ./release-3.1-report:/report
+      - ../devops:/devops:ro
+    depends_on:
+      mongodb: { condition: service_healthy }
+      neo4j: { condition: service_healthy }
+      keycloak: { condition: service_started }
+      auth-ms: { condition: service_started }
+      api-ms: { condition: service_healthy }
+      api-ms-neo4j: { condition: service_healthy }
+
+volumes:
+  mongodata:
+  neo4jdata:
