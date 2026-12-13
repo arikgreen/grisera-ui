@@ -1,0 +1,201 @@
+configuration,variant,repetition,time_ms
+small,wskazane pole,0,7.364
+small,wszystkie właściwości (API),0,9.743
+small,wskazane pole,1,6.963
+small,wszystkie właściwości (API),1,10.571
+small,wszystkie właściwości (API),2,10.642
+small,wskazane pole,2,6.646
+small,wskazane pole,3,6.676
+small,wszystkie właściwości (API),3,10.960
+small,wszystkie właściwości (API),4,9.827
+small,wskazane pole,4,5.790
+small,wszystkie właściwości (API),5,28.761
+small,wskazane pole,5,14.476
+small,wskazane pole,6,6.768
+small,wszystkie właściwości (API),6,10.017
+small,wszystkie właściwości (API),7,11.032
+small,wskazane pole,7,7.603
+small,wszystkie właściwości (API),8,9.844
+small,wskazane pole,8,6.432
+small,wszystkie właściwości (API),9,12.180
+small,wskazane pole,9,6.680
+small,wskazane pole,10,6.626
+small,wszystkie właściwości (API),10,13.447
+small,wskazane pole,11,7.775
+small,wszystkie właściwości (API),11,12.143
+small,wskazane pole,12,7.917
+small,wszystkie właściwości (API),12,12.994
+small,wszystkie właściwości (API),13,12.932
+small,wskazane pole,13,6.581
+small,wszystkie właściwości (API),14,11.710
+small,wskazane pole,14,7.858
+small,wszystkie właściwości (API),15,11.852
+small,wskazane pole,15,6.183
+small,wszystkie właściwości (API),16,11.430
+small,wskazane pole,16,6.575
+small,wszystkie właściwości (API),17,11.287
+small,wskazane pole,17,7.313
+small,wszystkie właściwości (API),18,12.017
+small,wskazane pole,18,7.002
+small,wskazane pole,19,7.678
+small,wszystkie właściwości (API),19,11.867
+small,wskazane pole,20,7.330
+small,wszystkie właściwości (API),20,11.032
+small,wszystkie właściwości (API),21,10.839
+small,wskazane pole,21,6.288
+small,wskazane pole,22,6.210
+small,wszystkie właściwości (API),22,9.937
+small,wskazane pole,23,6.435
+small,wszystkie właściwości (API),23,10.103
+small,wskazane pole,24,6.501
+small,wszystkie właściwości (API),24,11.062
+medium,wskazane pole,0,13.596
+medium,wszystkie właściwości (API),0,41.053
+medium,wskazane pole,1,13.776
+medium,wszystkie właściwości (API),1,62.403
+medium,wszystkie właściwości (API),2,40.940
+medium,wskazane pole,2,13.016
+medium,wskazane pole,3,13.362
+medium,wszystkie właściwości (API),3,40.027
+medium,wskazane pole,4,12.313
+medium,wszystkie właściwości (API),4,39.572
+medium,wskazane pole,5,12.042
+medium,wszystkie właściwości (API),5,38.610
+medium,wskazane pole,6,11.811
+medium,wszystkie właściwości (API),6,36.105
+medium,wskazane pole,7,10.186
+medium,wszystkie właściwości (API),7,35.879
+medium,wskazane pole,8,11.176
+medium,wszystkie właściwości (API),8,35.368
+medium,wskazane pole,9,10.298
+medium,wszystkie właściwości (API),9,49.802
+medium,wszystkie właściwości (API),10,37.610
+medium,wskazane pole,10,10.985
+medium,wskazane pole,11,10.324
+medium,wszystkie właściwości (API),11,34.310
+medium,wszystkie właściwości (API),12,34.868
+medium,wskazane pole,12,10.533
+medium,wskazane pole,13,10.356
+medium,wszystkie właściwości (API),13,35.801
+medium,wskazane pole,14,10.118
+medium,wszystkie właściwości (API),14,35.566
+medium,wszystkie właściwości (API),15,37.081
+medium,wskazane pole,15,10.636
+medium,wszystkie właściwości (API),16,33.894
+medium,wskazane pole,16,7.770
+medium,wszystkie właściwości (API),17,21.489
+medium,wskazane pole,17,17.068
+medium,wszystkie właściwości (API),18,26.705
+medium,wskazane pole,18,10.503
+medium,wszystkie właściwości (API),19,21.915
+medium,wskazane pole,19,7.735
+medium,wszystkie właściwości (API),20,19.609
+medium,wskazane pole,20,6.937
+medium,wszystkie właściwości (API),21,21.140
+medium,wskazane pole,21,8.408
+medium,wskazane pole,22,11.340
+medium,wszystkie właściwości (API),22,22.462
+medium,wszystkie właściwości (API),23,19.664
+medium,wskazane pole,23,8.321
+medium,wskazane pole,24,7.351
+medium,wszystkie właściwości (API),24,20.970
+heavy,wszystkie właściwości (API),0,76.971
+heavy,wskazane pole,0,16.434
+heavy,wskazane pole,1,16.154
+heavy,wszystkie właściwości (API),1,72.117
+heavy,wszystkie właściwości (API),2,80.812
+heavy,wskazane pole,2,15.663
+heavy,wskazane pole,3,16.306
+heavy,wszystkie właściwości (API),3,73.406
+heavy,wskazane pole,4,16.176
+heavy,wszystkie właściwości (API),4,73.935
+heavy,wszystkie właściwości (API),5,81.610
+heavy,wskazane pole,5,16.299
+heavy,wszystkie właściwości (API),6,75.165
+heavy,wskazane pole,6,15.711
+heavy,wskazane pole,7,15.573
+heavy,wszystkie właściwości (API),7,127.497
+heavy,wskazane pole,8,15.304
+heavy,wszystkie właściwości (API),8,72.608
+heavy,wszystkie właściwości (API),9,72.669
+heavy,wskazane pole,9,15.858
+heavy,wszystkie właściwości (API),10,73.604
+heavy,wskazane pole,10,16.465
+heavy,wskazane pole,11,16.973
+heavy,wszystkie właściwości (API),11,79.204
+heavy,wszystkie właściwości (API),12,81.165
+heavy,wskazane pole,12,15.601
+heavy,wszystkie właściwości (API),13,73.870
+heavy,wskazane pole,13,15.597
+heavy,wskazane pole,14,15.412
+heavy,wszystkie właściwości (API),14,72.060
+heavy,wskazane pole,15,24.967
+heavy,wszystkie właściwości (API),15,74.330
+heavy,wszystkie właściwości (API),16,80.185
+heavy,wskazane pole,16,16.448
+heavy,wszystkie właściwości (API),17,73.372
+heavy,wskazane pole,17,16.215
+heavy,wszystkie właściwości (API),18,74.436
+heavy,wskazane pole,18,15.921
+heavy,wskazane pole,19,16.161
+heavy,wszystkie właściwości (API),19,73.026
+heavy,wskazane pole,20,26.070
+heavy,wszystkie właściwości (API),20,86.487
+heavy,wszystkie właściwości (API),21,72.843
+heavy,wskazane pole,21,39.454
+heavy,wszystkie właściwości (API),22,74.773
+heavy,wskazane pole,22,15.335
+heavy,wskazane pole,23,16.221
+heavy,wszystkie właściwości (API),23,75.528
+heavy,wskazane pole,24,17.423
+heavy,wszystkie właściwości (API),24,73.303
+extreme,wskazane pole,0,45.928
+extreme,wszystkie właściwości (API),0,250.292
+extreme,wszystkie właściwości (API),1,251.882
+extreme,wskazane pole,1,46.938
+extreme,wszystkie właściwości (API),2,251.859
+extreme,wskazane pole,2,45.024
+extreme,wszystkie właściwości (API),3,249.801
+extreme,wskazane pole,3,45.529
+extreme,wskazane pole,4,47.021
+extreme,wszystkie właściwości (API),4,251.068
+extreme,wskazane pole,5,45.869
+extreme,wszystkie właściwości (API),5,254.083
+extreme,wszystkie właściwości (API),6,249.080
+extreme,wskazane pole,6,45.762
+extreme,wskazane pole,7,44.965
+extreme,wszystkie właściwości (API),7,252.356
+extreme,wskazane pole,8,45.755
+extreme,wszystkie właściwości (API),8,254.816
+extreme,wskazane pole,9,46.412
+extreme,wszystkie właściwości (API),9,250.527
+extreme,wskazane pole,10,45.616
+extreme,wszystkie właściwości (API),10,251.710
+extreme,wskazane pole,11,46.798
+extreme,wszystkie właściwości (API),11,252.827
+extreme,wszystkie właściwości (API),12,251.977
+extreme,wskazane pole,12,45.055
+extreme,wskazane pole,13,44.701
+extreme,wszystkie właściwości (API),13,249.920
+extreme,wskazane pole,14,45.633
+extreme,wszystkie właściwości (API),14,249.997
+extreme,wszystkie właściwości (API),15,259.382
+extreme,wskazane pole,15,47.607
+extreme,wszystkie właściwości (API),16,250.225
+extreme,wskazane pole,16,45.886
+extreme,wskazane pole,17,44.763
+extreme,wszystkie właściwości (API),17,255.634
+extreme,wskazane pole,18,45.983
+extreme,wszystkie właściwości (API),18,251.731
+extreme,wskazane pole,19,46.546
+extreme,wszystkie właściwości (API),19,253.072
+extreme,wszystkie właściwości (API),20,250.181
+extreme,wskazane pole,20,45.536
+extreme,wszystkie właściwości (API),21,252.346
+extreme,wskazane pole,21,48.350
+extreme,wszystkie właściwości (API),22,252.779
+extreme,wskazane pole,22,45.162
+extreme,wskazane pole,23,44.066
+extreme,wszystkie właściwości (API),23,250.861
+extreme,wskazane pole,24,46.373
+extreme,wszystkie właściwości (API),24,250.808

@@ -1,0 +1,51 @@
+{
+ "parameters": {
+  "repetitions": 25,
+  "warmup": 5,
+  "concurrency_requests": 48,
+  "seed": 31
+ },
+ "environment": {
+  "date": "2026-12-12",
+  "cpu": "Intel(R) Core(TM) i5-6260U CPU @ 1.80GHz",
+  "threads": 4,
+  "memory_gib": 39.1,
+  "kernel": "7.0.0-44-generic",
+  "mongodb": "4.4.8",
+  "mongodb_cache_gib": 19.0,
+  "neo4j": "5.11.0 (community)",
+  "neo4j_settings": {
+   "server.memory.heap.max_size": "No Value",
+   "server.memory.pagecache.size": "512.00MiB"
+  }
+ },
+ "plans": {
+  "mongo": {
+   "stage": "COLLSCAN",
+   "docs_examined": 9000,
+   "returned": 1800
+  },
+  "neo4j": [
+   {
+    "operator": "ProduceResults",
+    "rows": 1800,
+    "db_hits": 0
+   },
+   {
+    "operator": "Projection",
+    "rows": 1800,
+    "db_hits": 1800
+   },
+   {
+    "operator": "Filter",
+    "rows": 1800,
+    "db_hits": 9000
+   },
+   {
+    "operator": "NodeIndexSeek",
+    "rows": 9000,
+    "db_hits": 9001
+   }
+  ]
+ }
+}

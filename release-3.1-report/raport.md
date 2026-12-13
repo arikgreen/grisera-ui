@@ -11,6 +11,7 @@ Przetestowano dwie funkcje wydania 3.1: wyszukiwanie tekstu w wielu zbiorach dan
 - **Wydajność API.** W obecnej implementacji wyszukiwanie jest szybsze w MongoDB we wszystkich zbadanych konfiguracjach. Mediana czasu odpowiedzi Neo4j była od 1,25 do 11,20 raza większa zależnie od rozmiaru zbioru i frazy.
 - **Wydajność samych baz.** Dla równoważnych zapytań obraz jest inny. Neo4j jest szybszy dla dużych danych i małej liczby trafień (dla frazy bez trafień w ośmiu zbiorach mediany wynoszą 130,7 ms w Neo4j i 192,8 ms w MongoDB), a MongoDB dla małych zbiorów i przy dużej liczbie trafień.
 - **Przyczyna różnicy.** Znaczną część narzutu w API Neo4j powoduje warunek zapytania Cypher, który sprawdza wszystkie właściwości węzła. Na tych samych danych jest on 5,5 raza wolniejszy niż warunek na wskazanym polu (tabela 10).
+- **Pamięć podręczna.** Wyrównanie jej do 2 GiB w obu bazach nie zmieniło wniosków. Ta sama baza była szybsza w 79 z 80 konfiguracji (tabela 13).
 
 Wyników API nie należy więc interpretować jako ogólnej przewagi MongoDB nad Neo4j. Opisują one obecną implementację wyszukiwania w systemie GRISERA.
 
@@ -294,11 +295,49 @@ Tabela 11. Wpływ liczby równoczesnych klientów
 
 Przepustowość nie rośnie z liczbą klientów: pozostaje na poziomie około 25,0 żądań/s dla MongoDB i 14,5 żądań/s dla Neo4j, a czas odpowiedzi rośnie proporcjonalnie do ich liczby. Żądania są zatem obsługiwane kolejno. Jest to zgodne z kodem: funkcja `search_text` jest zadeklarowana jako `async`, ale wykonuje blokujące wywołania sieciowe i bazodanowe w jedynym procesie serwera. Ograniczenie dotyczy warstwy API, a nie baz danych.
 
+## Wpływ rozmiaru pamięci podręcznej
+
+Ustawienia domyślne dają MongoDB 19,0 GiB pamięci podręcznej, a Neo4j tylko 512.00MiB, czyli mniej niż zajmuje jego magazyn. Sprawdzono więc, czy ta nierówność wpłynęła na wyniki. W dodatkowym pomiarze obu bazom ustawiono po 2 GiB, co wystarcza na cały magazyn Neo4j. Innych ustawień, w tym sterty Neo4j, nie zmieniano.
+
+Dane załadowano raz, a następnie wykonano cztery bloki pomiarów w kolejności: domyślna, 2 GiB, 2 GiB, domyślna. Przed każdym blokiem uruchamiano ponownie bazy i backendy. Każdy blok obejmował wszystkie konfiguracje z tabel 6–9 po 25 powtórzeń, łącznie 16 000 pomiarów. Bloki o tych samych ustawieniach służą jako kontrola: różnica między nimi pokazuje, jak bardzo wyniki zmieniają się bez zmiany pamięci.
+
+![Rysunek 7. Czas wyszukiwania w kolejnych blokach względem średniej z czterech bloków. Punkt: mediana z 40 konfiguracji, wąsy: rozstęp międzykwartylowy](wykresy/pamiec-podreczna.png)
+
+Tabela 12. Iloraz median czasu wyszukiwania: mediana z 40 konfiguracji (najmniejsza–największa wartość). Wartość poniżej 1 oznacza krótszy czas w pierwszym z porównywanych wariantów
+
+| Poziom   | Baza    | 2 GiB / domyślna   | Kontrola: domyślna, blok 4 / blok 1   | Kontrola: 2 GiB, blok 3 / blok 2   | 2 GiB / domyślna bez bloku 1   |
+|:---------|:--------|:-------------------|:--------------------------------------|:-----------------------------------|:-------------------------------|
+| API      | MongoDB | 0,98 (0,89–1,01)   | 0,96 (0,79–1,00)                      | 1,00 (0,95–1,03)                   | 1,00 (0,98–1,04)               |
+| API      | Neo4j   | 0,97 (0,93–1,00)   | 0,97 (0,84–1,00)                      | 1,00 (0,95–1,02)                   | 0,99 (0,98–1,02)               |
+| baza     | MongoDB | 1,00 (0,98–1,04)   | 1,00 (0,92–1,07)                      | 1,01 (0,98–1,05)                   | 1,01 (0,97–1,05)               |
+| baza     | Neo4j   | 0,97 (0,93–1,04)   | 0,96 (0,91–1,05)                      | 1,00 (0,95–1,06)                   | 1,00 (0,95–1,03)               |
+
+Przy 2 GiB czasy Neo4j były o około 3% krótsze, ale nie jest to skutek większej pamięci. Bloki 1 i 4 miały identyczne ustawienia, a różnią się o podobną wartość. Wolniejszy był pierwszy blok, a trzy pozostałe dały niemal takie same wyniki. Na poziomie API dotyczy to również MongoDB. Przyczyny wolniejszego pierwszego bloku nie badano. Po jego pominięciu typowa różnica między ustawieniami nie przekracza 1%.
+
+Tabela 13. Mediana czasu wyszukiwania w ośmiu zbiorach `heavy` przy obu ustawieniach pamięci
+
+| Poziom   | Fraza   | MongoDB, domyślna [ms]   | Neo4j, domyślna [ms]   | MongoDB, 2 GiB [ms]   | Neo4j, 2 GiB [ms]   | Neo4j / MongoDB, domyślna   | Neo4j / MongoDB, 2 GiB   |
+|:---------|:--------|:-------------------------|:-----------------------|:----------------------|:--------------------|:----------------------------|:-------------------------|
+| API      | F0      | 196,8                    | 755,2                  | 195,4                 | 721,1               | 3,84                        | 3,69                     |
+| API      | F1      | 198,4                    | 754,6                  | 195,1                 | 729,4               | 3,80                        | 3,74                     |
+| API      | F2      | 230,0                    | 866,4                  | 229,5                 | 838,5               | 3,77                        | 3,65                     |
+| API      | F3      | 816,2                    | 1 818,3                | 808,1                 | 1 782,8             | 2,23                        | 2,21                     |
+| API      | F4      | 263,6                    | 2 421,7                | 260,4                 | 2 402,5             | 9,19                        | 9,23                     |
+| baza     | F0      | 191,2                    | 124,1                  | 191,2                 | 121,0               | 0,65                        | 0,63                     |
+| baza     | F1      | 190,5                    | 125,7                  | 191,4                 | 121,1               | 0,66                        | 0,63                     |
+| baza     | F2      | 199,1                    | 154,2                  | 199,2                 | 146,7               | 0,77                        | 0,74                     |
+| baza     | F3      | 306,9                    | 387,2                  | 307,7                 | 378,2               | 1,26                        | 1,23                     |
+| baza     | F4      | 209,3                    | 599,5                  | 211,8                 | 590,8               | 2,86                        | 2,79                     |
+
+Brak wpływu wyjaśnia ilość danych potrzebnych do wyszukiwania. Od uruchomienia do końca bloku Neo4j odczytał najwyżej 167 MB, a pamięć podręczna MongoDB zajmowała po pomiarach 74 MB. Większość magazynu Neo4j nie bierze udziału w wyszukiwaniu, więc potrzebna część mieści się już w domyślnych 512 MiB.
+
+Po wyrównaniu pamięci ta sama baza była szybsza w 79 z 80 konfiguracji. Wyjątkiem jest fraza F2 w jednym zbiorze `heavy` na poziomie bazy, gdzie obie bazy mają prawie równe czasy. Przepustowość również się nie zmieniła: 24,8 i 25,4 żądań/s dla MongoDB oraz 14,2 i 14,7 żądań/s dla Neo4j (odpowiednio ustawienia domyślne i 2 GiB).
+
 # Ograniczenia
 
 - Testy wykonano na jednym komputerze, na którym działały też klient pomiarowy i bezczynne środowisko deweloperskie. Wartości bezwzględne nie przenoszą się na środowisko produkcyjne.
 - Dane są syntetyczne i powtarzalne, więc rozkład tekstu różni się od rzeczywistych zbiorów.
-- Obie bazy miały ustawienia domyślne, które dają MongoDB znacznie więcej pamięci podręcznej (19,0 GiB) niż Neo4j (512.00MiB). Magazyn Neo4j jest większy niż jego pamięć stron, co mogło działać na niekorzyść tej bazy.
+- Wpływ pamięci podręcznej sprawdzono tylko dla dwóch ustawień i danych, które w całości mieszczą się w pamięci komputera. Dla zbiorów większych od pamięci podręcznej wynik może być inny.
 - Mierzono zapytania przy rozgrzanej pamięci podręcznej. Nie badano zimnego startu, zapisu ani indeksów pełnotekstowych.
 - Badano wyłącznie wyszukiwanie tekstu. Nie obejmuje ono przechodzenia po relacjach, czyli typowego zastosowania baz grafowych.
 - Użyto MongoDB 4.4.8, czyli wersji z systemu GRISERA. Nowsze wersje mogą działać inaczej.
@@ -308,7 +347,8 @@ Przepustowość nie rośnie z liczbą klientów: pozostaje na poziomie około 25
 1. Wyszukiwanie w wielu zbiorach i przełączanie na Neo4j działają poprawnie w głównych scenariuszach, z kontrolą uprawnień włącznie. Przed wydaniem warto usunąć defekty D-1–D-4.
 2. W obecnej implementacji MongoDB zapewnia krótszy czas wyszukiwania dla użytkownika.
 3. Dla równoważnych zapytań żadna baza nie jest szybsza zawsze. Neo4j korzystniej skaluje się z liczbą zbiorów przy selektywnych frazach, a MongoDB lepiej radzi sobie z dużą liczbą trafień.
-4. Największe możliwości poprawy leżą w aplikacji. Na podstawie pomiarów i kodu zaleca się:
+4. Różnice między bazami nie wynikają z domyślnych rozmiarów pamięci podręcznej. Przy badanej ilości danych jej zwiększenie w Neo4j nie przyspiesza wyszukiwania.
+5. Największe możliwości poprawy leżą w aplikacji. Na podstawie pomiarów i kodu zaleca się:
     - zastąpić w Neo4j przegląd wszystkich właściwości listą pól, wspólną dla obu backendów (usuwa to też D-4);
     - przenieść stronicowanie do bazy, ponieważ oba backendy pobierają dziś wszystkie trafienia, aby zwrócić jedną stronę;
     - zadeklarować endpoint wyszukiwania jako zwykłą funkcję `def` lub użyć sterowników asynchronicznych;
@@ -321,6 +361,7 @@ Testy uruchamia się z katalogu `grisera-ui`:
 ```bash
 ./run-release-3.1-tests.sh functional
 ./run-release-3.1-tests.sh performance --repetitions 50 --warmup 5 --concurrency-requests 96
+./run-release-3.1-tests.sh cache --repetitions 25 --warmup 5 --concurrency-requests 48
 ./run-release-3.1-tests.sh report
 ./run-release-3.1-tests.sh down
 ```
