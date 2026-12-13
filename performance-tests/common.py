@@ -7,7 +7,7 @@ from neo4j import GraphDatabase
 from pymongo import MongoClient
 
 REPORT_DIR = Path("/report")
-DATA_DIR = REPORT_DIR / "dane"
+DATA_DIR = REPORT_DIR / os.environ.get("RESULTS_DIR", "dane")
 
 API = {"mongo": "http://api-ms", "neo4j": "http://api-ms-neo4j"}
 BACKENDS = list(API)

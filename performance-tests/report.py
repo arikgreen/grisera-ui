@@ -165,6 +165,85 @@ def concurrency_plot(summary: pd.DataFrame, name: str) -> None:
     save_figure(figure, name)
 
 
+CACHE_DIR = DATA_DIR / "pamiec-podreczna"
+CACHE_BLOCKS = {"1-domyslna": "domyślna", "2-2gib": "2 GiB", "3-2gib": "2 GiB", "4-domyslna": "domyślna"}
+CACHE_KEYS = ["level", "experiment", "configuration", "phrase", "backend"]
+
+
+def cache_plot(relative: pd.DataFrame, name: str) -> None:
+    """Mediana i rozstęp międzykwartylowy po konfiguracjach; blok 1 i 4 mają te same ustawienia."""
+    figure, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
+    for axis, (level, title) in zip(axes, (("api", "Poziom API"), ("db", "Poziom bazy"))):
+        for offset, (backend, style) in zip((-.06, .06), STYLE.items()):
+            q = relative.xs((level, backend), level=("level", "backend")).quantile([.25, .5, .75])
+            axis.errorbar(np.arange(len(CACHE_BLOCKS)) + offset, q.loc[.5], yerr=[q.loc[.5] - q.loc[.25], q.loc[.75] - q.loc[.5]],
+                          linewidth=2, markersize=6, markeredgecolor="white", elinewidth=1.2, capsize=3, **style)
+        axis.axhline(100, color="#999999", linewidth=.8)
+        axis.set_xticks(range(len(CACHE_BLOCKS)), [f"blok {i}\n{label}" for i, label in enumerate(CACHE_BLOCKS.values(), 1)])
+        axis.set(title=title, ylim=(90, 115))
+    axes[0].set_ylabel("Czas względem średniej\nz czterech bloków [%]")
+    figure.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(.5, 1.08))
+    figure.tight_layout()
+    save_figure(figure, name)
+
+
+def cache_results() -> tuple:
+    """Porównuje domyślne ustawienia pamięci podręcznej z równym limitem 2 GiB (polecenie cache)."""
+    frame = pd.concat([pd.read_csv(CACHE_DIR / block / "pomiary.csv", dtype={"configuration": str}).assign(block=block, cache=label)
+                       for block, label in CACHE_BLOCKS.items()])
+    frame = frame[frame.experiment != "overhead"]
+    blocks = frame.groupby(CACHE_KEYS + ["block"]).time_ms.median().unstack()
+    pooled = frame.groupby(CACHE_KEYS + ["cache"]).time_ms.median().unstack()
+    cache_plot(blocks.div(blocks.mean(axis=1), axis=0) * 100, "pamiec-podreczna")
+
+    ratios = pd.DataFrame({
+        "2 GiB / domyślna": pooled["2 GiB"] / pooled["domyślna"],
+        "Kontrola: domyślna, blok 4 / blok 1": blocks["4-domyslna"] / blocks["1-domyslna"],
+        "Kontrola: 2 GiB, blok 3 / blok 2": blocks["3-2gib"] / blocks["2-2gib"],
+        "2 GiB / domyślna bez bloku 1": pooled["2 GiB"] / blocks["4-domyslna"]})
+    tables, values, rows = {}, {}, []
+    for level, label in (("api", "API"), ("db", "baza")):
+        for backend, name in NAMES.items():
+            part = ratios.xs((level, backend), level=("level", "backend"))
+            rows.append({"Poziom": label, "Baza": name} | {c: f"{number(part[c].median(), 2)} ({number(part[c].min(), 2)}–{number(part[c].max(), 2)})" for c in ratios})
+    tables["pamiec_wplyw"] = pd.DataFrame(rows)
+
+    rows = []
+    for level, label in (("api", "API"), ("db", "baza")):
+        for phrase in PHRASES:
+            row = {"Poziom": label, "Fraza": phrase}
+            times = pooled.loc[(level, "datasets", "8", phrase)]
+            for cache in ("domyślna", "2 GiB"):
+                row |= {f"{name}, {cache} [ms]": number(times.loc[b, cache]) for b, name in NAMES.items()}
+            for cache in ("domyślna", "2 GiB"):
+                row[f"Neo4j / MongoDB, {cache}"] = number(times.loc["neo4j", cache] / times.loc["mongo", cache], 2)
+            rows.append(row)
+    tables["pamiec_8_zbiorow"] = pd.DataFrame(rows)
+
+    # Czy zmiana pamięci zmienia odpowiedź na pytanie, która baza jest szybsza?
+    changed, total = [], 0
+    for level in ("api", "db"):
+        verdicts = {}
+        for cache, part in frame[frame.level == level].groupby("cache"):
+            result = compare(part, ["experiment", "configuration", "phrase"]).set_index(["experiment", "configuration", "phrase"])
+            verdicts[cache] = result.apply(verdict, axis=1)
+            values |= {f"cache.{level}.{cache}.min": number(result.ratio.min(), 2), f"cache.{level}.{cache}.max": number(result.ratio.max(), 2)}
+        both = pd.DataFrame(verdicts)
+        total += len(both)
+        changed += [(level, *key, *row) for key, row in zip(both.index, both.to_numpy()) if row[0] != row[1]]
+    print("Zmiany werdyktu po wyrównaniu pamięci:", changed)
+    values |= {"cache.total": total, "cache.same": total - len(changed), "cache.changed": len(changed),
+               "cache.measurements": number(len(frame), 0), "cache.repetitions": int(frame.repetition.max()) + 1}
+
+    reads = [[int(x) for x in (CACHE_DIR / block / "neo4j-odczyt.txt").read_text().split()] for block in CACHE_BLOCKS]
+    used = [json.loads((CACHE_DIR / block / "pamiec-mongodb.json").read_text())["bytes currently in the cache"] for block in CACHE_BLOCKS]
+    values |= {"cache.neo4j_read_mb": number(max(end for _, end in reads) / 1e6, 0), "cache.mongo_used_mb": number(max(used) / 1e6, 0)}
+    load = pd.concat([pd.read_csv(CACHE_DIR / block / "wspolbieznosc.csv").assign(block=block, cache=label) for block, label in CACHE_BLOCKS.items()])
+    rps = load.drop_duplicates(["block", "users", "backend", "series"]).groupby(["cache", "backend"]).requests_per_second.median()
+    values |= {f"cache.rps.{cache}.{backend}": number(v) for (cache, backend), v in rps.items()}
+    return tables, values
+
+
 def functional_results() -> tuple:
     report = json.loads((REPORT_DIR / "functional-results.json").read_text())
 
@@ -279,6 +358,10 @@ def main() -> None:
                                          for o in plans["neo4j"]])
     values |= {"plan.mongo.stage": plans["mongo"]["stage"], "plan.mongo.examined": number(plans["mongo"]["docs_examined"], 0),
                "plan.mongo.returned": number(plans["mongo"]["returned"], 0)}
+
+    cache_tables, cache_values = cache_results()
+    tables |= cache_tables
+    values |= cache_values
 
     tables["testy_funkcjonalne"], tables["defekty"], counts = functional_results()
     environment = metadata["environment"]

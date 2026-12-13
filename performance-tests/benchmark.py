@@ -182,6 +182,13 @@ def environment(client: DatabaseClient) -> dict:
     }
 
 
+def save_cache_usage(client: DatabaseClient) -> None:
+    """Zajętość pamięci podręcznej MongoDB po pomiarach; Neo4j Community nie udostępnia takiej statystyki."""
+    cache = client.mongo.admin.command("serverStatus")["wiredTiger"]["cache"]
+    usage = {key: cache[key] for key in ("maximum bytes configured", "bytes currently in the cache", "pages read into cache")}
+    (DATA_DIR / "pamiec-mongodb.json").write_text(json.dumps(usage, indent=1))
+
+
 def save_metadata(client: DatabaseClient, args) -> None:
     parameters = {name: value for name, value in vars(args).items() if name != "only"}
     metadata = {"parameters": parameters, "environment": environment(client), "plans": query_plans(client)}
@@ -228,6 +235,7 @@ def main() -> None:
         writer = csv.writer(file)
         writer.writerow(["users", "backend", "series", "time_ms", "requests_per_second"])
         measure_concurrency(api, DATASETS["medium"], args.concurrency_requests, writer)
+    save_cache_usage(database)
 
 
 if __name__ == "__main__":

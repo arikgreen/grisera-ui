@@ -1,0 +1,8 @@
+# Równy limit pamięci podręcznej (2 GiB) obu baz. Nakładka na docker-compose.release-3.1.yaml,
+# używana przez ./run-release-3.1-tests.sh cache; poza pamięcią podręczną niczego nie zmienia.
+services:
+  mongodb:
+    command: ["--setParameter", "internalDocumentSourceGroupMaxMemoryBytes=536870912", "--wiredTigerCacheSizeGB", "2"]
+  neo4j:
+    environment:
+      NEO4J_server_memory_pagecache_size: 2G

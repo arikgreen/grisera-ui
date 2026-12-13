@@ -151,6 +151,7 @@ services:
       HOME: /tmp
       HOST_CPU: "${HOST_CPU:-}"
       HOST_KERNEL: "${HOST_KERNEL:-}"
+      RESULTS_DIR: "${RESULTS_DIR:-dane}"
       PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - ./performance-tests:/bench:ro
